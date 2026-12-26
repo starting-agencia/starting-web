@@ -110,6 +110,9 @@
       s.style.setProperty('--dur', (Math.random() * 10 + 6).toFixed(1) + 's');
       s.style.setProperty('--delay', (Math.random() * 10).toFixed(1) + 's');
       s.style.setProperty('--op', (Math.random() * .5 + .4).toFixed(2));
+      s.style.setProperty('--dx', (Math.random() * 80 - 40).toFixed(0) + 'px');
+      s.style.setProperty('--dy', (Math.random() * 80 - 40).toFixed(0) + 'px');
+      s.style.setProperty('--ddur', (Math.random() * 10 + 10).toFixed(1) + 's');
       layer.appendChild(s);
     }
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
