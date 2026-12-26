@@ -107,8 +107,8 @@
       s.style.width = s.style.height = size + 'px';
       s.style.left = (Math.random() * 100).toFixed(1) + '%';
       s.style.top = (Math.random() * 100).toFixed(1) + '%';
-      s.style.setProperty('--dur', (Math.random() * 3 + 2).toFixed(1) + 's');
-      s.style.setProperty('--delay', (Math.random() * 4).toFixed(1) + 's');
+      s.style.setProperty('--dur', (Math.random() * 10 + 6).toFixed(1) + 's');
+      s.style.setProperty('--delay', (Math.random() * 10).toFixed(1) + 's');
       s.style.setProperty('--op', (Math.random() * .5 + .4).toFixed(2));
       layer.appendChild(s);
     }

@@ -673,7 +673,7 @@ h3 { font-family: var(--font-subtitle); font-weight: 600; line-height: 1.12; let
 
 /* --- Constelación: estrellitas que titilan en las secciones oscuras (las inyecta main.js) --- */
 .section-stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.section-stars .star-dot { position: absolute; background: #fff; border-radius: 50%; opacity: 0; animation: starTwinkle var(--dur, 3s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.section-stars .star-dot { position: absolute; background: var(--lavender); border-radius: 50%; opacity: 0; animation: starTwinkle var(--dur, 3s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
 @keyframes starTwinkle { 0%, 100% { opacity: 0; } 50% { opacity: var(--op, .8); } }
 @media (prefers-reduced-motion: reduce) { .section-stars .star-dot { animation: none; opacity: .3; } }
 /* el contenido queda por encima de las estrellitas */
