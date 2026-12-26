@@ -96,17 +96,23 @@
   /* ---------- Constelación: estrellitas que titilan en las secciones oscuras ----------
      Se inyecta por JS en toda sección data-theme="dark" salvo header, hero y page-head.
      Va antes del corte por prefers-reduced-motion para que también exista con movimiento reducido (CSS la deja estática). */
-  function addStarfield(el, count = 16) {
+  function addStarfield(el, count = 50) {
     const layer = document.createElement('div');
     layer.className = 'section-stars';
     layer.setAttribute('aria-hidden', 'true');
+    const cols = Math.ceil(Math.sqrt(count));
+    const rows = Math.ceil(count / cols);
+    const cellW = 100 / cols;
+    const cellH = 100 / rows;
     for (let i = 0; i < count; i++) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
       const s = document.createElement('span');
       s.className = 'star-dot';
       const size = (Math.random() * 1.8 + 1).toFixed(1);
       s.style.width = s.style.height = size + 'px';
-      s.style.left = (Math.random() * 100).toFixed(1) + '%';
-      s.style.top = (Math.random() * 100).toFixed(1) + '%';
+      s.style.left = (col * cellW + Math.random() * cellW).toFixed(1) + '%';
+      s.style.top = (row * cellH + Math.random() * cellH).toFixed(1) + '%';
       s.style.setProperty('--dur', (Math.random() * 10 + 6).toFixed(1) + 's');
       s.style.setProperty('--delay', (Math.random() * 10).toFixed(1) + 's');
       s.style.setProperty('--op', (Math.random() * .5 + .4).toFixed(2));
