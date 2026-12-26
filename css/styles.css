@@ -102,7 +102,7 @@ section { position: relative; }
 .menu a { text-decoration: none; font-family: var(--font-title); font-weight: 700; font-size: clamp(2rem, 9vw, 3rem); line-height: 1.2; opacity: 0; transform: translateY(20px); transition: opacity .4s, transform .5s var(--ease); }
 .menu-open .menu a { opacity: 1; transform: none; }
 .menu-open .menu a:nth-child(2){transition-delay:.12s}.menu-open .menu a:nth-child(3){transition-delay:.18s}
-.menu-open .menu a:nth-child(4){transition-delay:.24s}.menu-open .menu a:nth-child(5){transition-delay:.3s}
+.menu-open .menu a:nth-child(4){transition-delay:.24s}.menu-open .menu a:nth-child(5){transition-delay:.3s}.menu-open .menu a:nth-child(6){transition-delay:.36s}
 .menu a[aria-current="page"] { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .menu .btn { font-family: var(--font-body); font-size: 1rem; margin-top: 1.5rem; align-self: flex-start; font-weight: 700; }
 
@@ -725,3 +725,27 @@ section[data-theme="dark"] + section[data-theme="dark"] > .section-stars + .wrap
 p a:not([class]) {
   font-weight: 700;
 }
+
+/* ---------- Trabajos (portafolio de brochures) ---------- */
+.works { display: grid; gap: 1.5rem; align-items: start; } /* arriba: portadas verticales y horizontales conviven sin forzar alturas */
+@media (min-width: 800px) { .works { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+.work { background: var(--paper); border-radius: 24px; padding: .9rem; box-shadow: 0 1px 0 rgba(29,29,27,.06), 0 14px 36px rgba(111,99,220,.12); transition: box-shadow .35s; }
+.work:hover { box-shadow: 0 1px 0 rgba(29,29,27,.06), 0 22px 48px rgba(111,99,220,.24); }
+.work-cover { display: block; overflow: hidden; border-radius: 16px; background: var(--lavender); border: 1px solid rgba(29,29,27,.1); } /* filete: portadas blancas no se funden con la tarjeta */
+.work-cover img { width: 100%; height: auto; transition: transform .6s var(--ease); } /* proporción real, sin recorte */
+.work:hover .work-cover img { transform: scale(1.03); }
+.work-body { display: grid; gap: .6rem; justify-items: start; padding: 1.3rem .6rem .8rem; }
+.work h3 { font-size: 1.5rem; }
+.work p { opacity: .78; font-size: .98rem; }
+.work .btn { margin-top: .9rem; }
+
+.page-head .back { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1.6rem; font: 500 .85rem/1 var(--font-mono); letter-spacing: .04em; text-decoration: none; opacity: .85; }
+.page-head .back:hover, .page-head .back:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+.brochure { display: grid; gap: clamp(1.75rem, 5vw, 3.5rem); margin-inline: auto; }
+.brochure--v { max-width: 760px; }
+.brochure--h { max-width: 1160px; }
+.brochure img { width: 100%; height: auto; border-radius: 6px; background: var(--paper); box-shadow: 0 1px 2px rgba(29,29,27,.08), 0 18px 44px rgba(29,29,27,.14); }
+
+.svc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; }
+@media (prefers-reduced-motion: reduce) { .work-cover img { transition: none; } .work:hover .work-cover img { transform: none; } }
