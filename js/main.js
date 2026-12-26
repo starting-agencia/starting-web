@@ -115,8 +115,8 @@
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
     el.prepend(layer);
   }
-  $$('[data-theme="dark"]').forEach(el => {
-    if (el.closest('.site-header, .hero, .page-head')) return;
+  [...document.querySelectorAll('[data-theme="dark"]')].forEach(el => {
+    if (!el.closest('footer')) return;
     addStarfield(el);
   });
   if (!hasGSAP || reduce) { $('.loader')?.remove(); return; }
