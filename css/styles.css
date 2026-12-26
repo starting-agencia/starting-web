@@ -720,3 +720,8 @@ section[data-theme="dark"] + section[data-theme="dark"] > .section-stars + .wrap
 [data-theme="soft"] .cyc-label { fill: var(--ink); }
 [data-theme="soft"] .cyc-label.dim, [data-theme="soft"] .cyc-center { fill: var(--violet); opacity: 1; }
 [data-theme="soft"] .cyc-loop { background: color-mix(in srgb, var(--lavender) 60%, transparent); color: var(--ink); }
+
+/* --- Enlaces de texto sueltos dentro de párrafos: en negrita --- */
+p a:not([class]) {
+  font-weight: 700;
+}
