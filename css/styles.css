@@ -143,6 +143,9 @@ section { position: relative; }
 .fact .ico svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 [data-theme="light"] .fact .ico { background: var(--paper); }
 @media (min-width: 800px) { .facts { grid-template-columns: repeat(3,1fr); gap: 2rem; } }
+@media (max-width: 799px) {
+  .facts { margin-bottom: 64px; }
+}
 
 /* ---------- Servicios ---------- */
 .sec-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 4.5vw, 3.25rem); }
