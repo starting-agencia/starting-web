@@ -93,8 +93,8 @@
     window.open('https://wa.me/51904816213?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   });
 
-  /* ---------- Constelación: estrellitas que titilan en las secciones oscuras ----------
-     Se inyecta por JS en toda sección data-theme="dark" salvo header, hero y page-head.
+  /* ---------- Constelación: estrellitas que titilan en el header y el footer ----------
+     Se inyecta por JS solo en el header y el footer (ambos data-theme="dark").
      Va antes del corte por prefers-reduced-motion para que también exista con movimiento reducido (CSS la deja estática). */
   function addStarfield(el, count = 50) {
     const layer = document.createElement('div');
@@ -125,7 +125,7 @@
     el.prepend(layer);
   }
   [...document.querySelectorAll('[data-theme="dark"]')].forEach(el => {
-    if (!el.closest('footer')) return;
+    if (!el.closest('footer') && !el.closest('header')) return;
     addStarfield(el);
   });
   if (!hasGSAP || reduce) { $('.loader')?.remove(); return; }
