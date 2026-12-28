@@ -126,7 +126,7 @@
   }
   [...document.querySelectorAll('[data-theme="dark"]')].forEach(el => {
     if (!el.closest('footer') && !el.closest('header')) return;
-    addStarfield(el);
+    addStarfield(el, el.closest('header') ? 40 : 50);
   });
   if (!hasGSAP || reduce) { $('.loader')?.remove(); return; }
 
